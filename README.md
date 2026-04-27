@@ -64,7 +64,7 @@ Set at least:
 3. Run:
 
 ```bash
-INSIGHTA_API_BASE_URL=http://localhost:4000 \
+INSIGHTA_API_BASE_URL=http://localhost:8989 \
 INSIGHTA_GITHUB_CLIENT_ID=xxxx \
 insighta login
 ```

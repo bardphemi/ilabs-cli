@@ -1,6 +1,7 @@
+// node libraries
 import crypto from "node:crypto";
 
-function base64UrlEncode(buffer: Buffer): string {
+const base64UrlEncode = (buffer: Buffer): string => {
   return buffer
     .toString("base64")
     .replaceAll("+", "-")
@@ -8,15 +9,29 @@ function base64UrlEncode(buffer: Buffer): string {
     .replaceAll("=", "");
 }
 
-export function generateState(): string {
+/**
+ * @description handles state
+ * @returns 
+ */
+export const generateState = (): string => {
   return base64UrlEncode(crypto.randomBytes(24));
 }
 
-export function generateCodeVerifier(): string {
+/**
+ * @description
+ * @returns 
+ */
+export const generateCodeVerifier = (): string => {
   return base64UrlEncode(crypto.randomBytes(64));
 }
 
-export function createCodeChallenge(codeVerifier: string): string {
+/**
+ * @description 
+ * @param codeVerifier 
+ * @returns 
+ */
+export const createCodeChallenge = (codeVerifier: string): string => {
   const digest = crypto.createHash("sha256").update(codeVerifier).digest();
   return base64UrlEncode(digest);
 }
+

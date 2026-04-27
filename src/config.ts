@@ -1,3 +1,4 @@
+// interface
 export interface InsightaConfig {
   apiBaseUrl: string;
   githubClientId: string;
@@ -10,7 +11,7 @@ export interface InsightaConfig {
   openBrowser: boolean;
 }
 
-function requiredEnv(name: string): string {
+const requiredEnv = (name: string): string => {
   const value = process.env[name];
   if (!value) {
     throw new Error(`Missing ${name}. Set it before login. See README.md for required variables.`);
@@ -18,7 +19,7 @@ function requiredEnv(name: string): string {
   return value;
 }
 
-export function getConfig(): InsightaConfig {
+export const getConfig = (): InsightaConfig => {
   return {
     apiBaseUrl: requiredEnv("INSIGHTA_API_BASE_URL"),
     githubClientId: requiredEnv("INSIGHTA_GITHUB_CLIENT_ID"),

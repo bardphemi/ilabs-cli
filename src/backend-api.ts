@@ -27,7 +27,12 @@ export interface ExchangeGithubCodeResult {
   username: string;
 }
 
-function maybeDataEnvelope(json: unknown): ExchangeResponsePayload {
+/**
+ * @description handles data exchange
+ * @param json 
+ * @returns 
+ */
+const maybeDataEnvelope = (json: unknown): ExchangeResponsePayload => {
   if (json && typeof json === "object" && "data" in json) {
     const data = (json as { data: unknown }).data;
     if (data && typeof data === "object") {

@@ -8,9 +8,13 @@ function printHelp(): void {
   console.log("  insighta help");
 }
 
+/**
+ * @description run CLI
+ * @param argv 
+ * @returns 
+ */
 export async function runCli(argv: string[]): Promise<void> {
   const [command] = argv;
-
   if (!command || command === "help" || command === "--help" || command === "-h") {
     printHelp();
     return;
@@ -23,3 +27,4 @@ export async function runCli(argv: string[]): Promise<void> {
 
   throw new Error(`Unknown command: ${command}`);
 }
+
