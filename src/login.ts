@@ -1,3 +1,4 @@
+// module imports
 import { openInBrowser } from "./browser.js";
 import { exchangeGithubCode } from "./backend-api.js";
 import { getConfig } from "./config.js";
@@ -5,6 +6,7 @@ import { startOAuthCallbackServer } from "./callback-server.js";
 import { createCodeChallenge, generateCodeVerifier, generateState } from "./pkce.js";
 import { getTokenFilePath, saveTokens } from "./token-store.js";
 
+// interface
 interface BuildGithubAuthorizeUrlParams {
   authorizeUrl: string;
   clientId: string;
@@ -14,14 +16,14 @@ interface BuildGithubAuthorizeUrlParams {
   scope: string;
 }
 
-function buildGithubAuthorizeUrl({
+const buildGithubAuthorizeUrl = ({
   authorizeUrl,
   clientId,
   redirectUri,
   state,
   codeChallenge,
   scope
-}: BuildGithubAuthorizeUrlParams): string {
+}: BuildGithubAuthorizeUrlParams): string => {
   const url = new URL(authorizeUrl);
   url.searchParams.set("client_id", clientId);
   url.searchParams.set("redirect_uri", redirectUri);
@@ -32,21 +34,18 @@ function buildGithubAuthorizeUrl({
   return url.toString();
 }
 
-export async function loginWithGithub(): Promise<void> {
+export const loginWithGithub = async (): Promise<void> => {
   const config = getConfig();
   const state = generateState();
   const codeVerifier = generateCodeVerifier();
   const codeChallenge = createCodeChallenge(codeVerifier);
-
   console.log("Starting Insighta GitHub login...");
-
   const callbackServer = await startOAuthCallbackServer({
     host: config.callbackHost,
     path: config.callbackPath,
     expectedState: state,
     timeoutMs: config.callbackTimeoutMs
   });
-
   const authorizeUrl = buildGithubAuthorizeUrl({
     authorizeUrl: config.authorizeUrl,
     clientId: config.githubClientId,
@@ -65,10 +64,8 @@ export async function loginWithGithub(): Promise<void> {
     console.log("Browser auto-open disabled. Open this URL manually:");
     console.log(authorizeUrl);
   }
-
   console.log("Waiting for OAuth callback...");
   const { code } = await callbackServer.waitForCode();
-
   console.log("Verifying with backend...");
   const tokenResult = await exchangeGithubCode({
     apiBaseUrl: config.apiBaseUrl,
@@ -89,4 +86,5 @@ export async function loginWithGithub(): Promise<void> {
 
   console.log(`Logged in as @${tokenResult.username}`);
   console.log(`Tokens saved to ${getTokenFilePath()}`);
-}
+};
+

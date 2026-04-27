@@ -1,33 +1,39 @@
+//node library imports
 import http from "node:http";
+import { Request, Response } from "express";
 
+// interface
 interface CallbackResult {
   code: string;
 }
-
 interface StartOAuthCallbackServerOptions {
   host: string;
   path: string;
   expectedState: string;
   timeoutMs: number;
 }
-
 export interface OAuthCallbackServer {
   callbackUrl: string;
   close: () => void;
   waitForCode: () => Promise<CallbackResult>;
 }
 
-function sendHtml(res: http.ServerResponse, statusCode: number, body: string): void {
-  res.writeHead(statusCode, { "content-type": "text/html; charset=utf-8" });
+const sendHtml = (res: http.ServerResponse, statusCode: number, body: string): void => {
+  res.writeHead(
+    statusCode,
+    {
+      "content-type": "text/html; charset=utf-8"
+
+    });
   res.end(body);
 }
 
-export async function startOAuthCallbackServer({
+export const startOAuthCallbackServer = async ({
   host,
   path,
   expectedState,
   timeoutMs
-}: StartOAuthCallbackServerOptions): Promise<OAuthCallbackServer> {
+}: StartOAuthCallbackServerOptions): Promise<OAuthCallbackServer> => {
   let resolveCode!: (value: CallbackResult) => void;
   let rejectCode!: (reason: Error) => void;
 
@@ -95,7 +101,8 @@ export async function startOAuthCallbackServer({
     rejectCode(new Error("Timed out waiting for OAuth callback."));
   }, timeoutMs);
 
-  function close(): void {
+
+  const close = (): void => {
     clearTimeout(timeoutId);
     server.close();
   }

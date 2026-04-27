@@ -1,9 +1,10 @@
-#!/usr/bin/env node
-
+// module import 
 import { runCli } from "../cli.js";
 
-runCli(process.argv.slice(2)).catch((error: unknown) => {
-  const message = error instanceof Error ? error.message : String(error);
-  console.error(`Error: ${message}`);
-  process.exitCode = 1;
-});
+//
+runCli(process.argv.slice(2))
+  .catch((error: unknown) => {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`Error: ${message}`);
+    process.exitCode = 1;
+  });
