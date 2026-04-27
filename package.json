@@ -1,0 +1,49 @@
+{
+  "name": "insighta",
+  "version": "0.1.0",
+  "description": "Insighta CLI and TypeScript SDK for GitHub OAuth login via backend exchange",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "insighta": "./dist/bin/insighta.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "start": "node ./dist/bin/insighta.js",
+    "login": "node ./dist/bin/insighta.js login",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "insighta",
+    "cli",
+    "oauth",
+    "pkce",
+    "typescript"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
